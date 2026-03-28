@@ -32,6 +32,10 @@ button {
     border-radius: 3px;
 }
 
+button:active {
+    border: 2px inset darkorange;
+}
+
 
 .row {
     display: flex;

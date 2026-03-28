@@ -14,7 +14,7 @@ const divide = function (a, b) {
     return a / b;
 }
 
-const operate = function (event) {
+const operate = function (buttonPressed) {
     let result = 0;
 
     if (firstNum == null || secondNum == null || operator == null){
@@ -49,7 +49,14 @@ const operate = function (event) {
     displayEquation(1);
     displayLine2.textContent = result;
 
-    firstNum = null;
+    if (buttonPressed){
+        firstNum = null;
+        secondNum = null;
+        operator = null;
+        return;
+    }
+
+    firstNum = result;
     secondNum = null;
     operator = null;
 }
@@ -62,11 +69,19 @@ const getButtonValue = function (btnValue){
         return;
     }
 
-    if (operatorArr.includes(btnValue)){
+    if (operatorArr.includes(btnValue) && operator === null){
         operator = btnValue;
         displayEquation(2);
         return;    
     }
+
+    if (operatorArr.includes(btnValue)) {
+        operate(false);
+        operator = btnValue;
+        displayEquation(2);
+        return;
+    }
+
 
     // If the operator has not been chosen then
     // the first number is still being entered
@@ -116,7 +131,7 @@ let buttons = document.querySelectorAll('button');
 for (button of buttons){
     if (button.value == "="){
         button.addEventListener('click', (e) => {
-            operate(e);
+            operate(true);
         });
     } else if (button.value == "clear"){
         button.addEventListener('click', (e) => {
